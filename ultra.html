@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UltraTech Institute — Certificate Verification</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #0b0f1a;
+    --navy: #0f1f4b;
+    --electric: #2563eb;
+    --sky: #38bdf8;
+    --accent: #06b6d4;
+    --success: #10b981;
+    --danger: #ef4444;
+    --white: #ffffff;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #1e2d4a;
+    --muted: #6b7280;
+    --text: #e5e7eb;
+    --subtle: #9ca3af;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--midnight);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,15,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo {
+    width: 36px; height: 36px; background: var(--electric);
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-name {
+    font-family: 'Sora', sans-serif; font-size: 16px; font-weight: 700;
+    color: var(--white); letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-link {
+    padding: 7px 14px; border-radius: 7px; font-size: 13px; font-weight: 500;
+    color: var(--subtle); cursor: pointer; border: none; background: transparent;
+    transition: all 0.2s;
+  }
+  .nav-link:hover { color: var(--white); background: var(--card); }
+  .nav-link.active { color: var(--white); background: var(--electric); }
+
+  /* ── SECTIONS ── */
+  section { display: none; }
+  section.active { display: block; }
+
+  /* ══════════════════════════════
+     HOME
+  ══════════════════════════════ */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 4rem 2rem;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(37,99,235,0.18) 0%, transparent 70%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232563eb' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.35);
+    color: var(--sky); border-radius: 100px; padding: 5px 14px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    font-weight: 800; line-height: 1.1; letter-spacing: -1.5px;
+    color: var(--white); margin-bottom: 1.25rem; max-width: 700px;
+  }
+  .hero-title span {
+    background: linear-gradient(135deg, var(--electric), var(--sky));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--subtle); max-width: 520px;
+    line-height: 1.7; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    padding: 13px 28px; background: var(--electric); color: #fff;
+    border: none; border-radius: 10px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+  }
+  .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,0.35); }
+  .btn-ghost {
+    padding: 13px 28px; background: transparent; color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+  }
+  .btn-ghost:hover { background: var(--card); border-color: var(--electric); }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex; gap: 0; margin-top: 4rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+  .stat-item {
+    padding: 1.25rem 2.5rem; text-align: center; flex: 1;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Sora', sans-serif; font-size: 1.8rem; font-weight: 700;
+    color: var(--white); letter-spacing: -1px;
+  }
+  .stat-num span { color: var(--sky); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Features */
+  .features-section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sky); margin-bottom: 0.75rem;
+  }
+  .section-heading {
+    font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 700;
+    text-align: center; color: var(--white); letter-spacing: -0.8px;
+    margin-bottom: 3rem;
+  }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .feat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .feat-card:hover { border-color: var(--electric); transform: translateY(-3px); }
+  .feat-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(37,99,235,0.15); display: flex; align-items: center;
+    justify-content: center; font-size: 20px; margin-bottom: 1rem;
+  }
+  .feat-title { font-weight: 600; color: var(--white); margin-bottom: 6px; font-size: 15px; }
+  .feat-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* Courses */
+  .courses-section { padding: 4rem 2rem 5rem; background: rgba(15,31,75,0.25); }
+  .courses-inner { max-width: 1100px; margin: 0 auto; }
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .course-pill {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.1rem 1.25rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .course-pill-icon { font-size: 22px; }
+  .course-pill-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .course-pill-dur { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ══════════════════════════════
+     VERIFY
+  ══════════════════════════════ */
+  .verify-page { max-width: 680px; margin: 0 auto; padding: 3rem 1.5rem; }
+  .page-title {
+    font-family: 'Sora', sans-serif; font-size: 1.7rem; font-weight: 700;
+    color: var(--white); letter-spacing: -0.5px; margin-bottom: 4px;
+  }
+  .page-sub { font-size: 14px; color: var(--muted); margin-bottom: 2rem; }
+
+  .search-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .search-tabs { display: flex; gap: 6px; margin-bottom: 1rem; }
+  .s-tab {
+    padding: 7px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .s-tab.active { background: var(--electric); color: #fff; border-color: var(--electric); }
+  .input-wrap { position: relative; }
+  .input-wrap input {
+    width: 100%; padding: 13px 16px 13px 44px;
+    background: var(--midnight); border: 1px solid var(--border);
+    border-radius: 10px; font-size: 15px; color: var(--white);
+    font-family: inherit; transition: border-color 0.2s; outline: none;
+  }
+  .input-wrap input::placeholder { color: var(--muted); }
+  .input-wrap input:focus { border-color: var(--electric); }
+  .input-icon {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 16px; pointer-events: none;
+  }
+  .search-btn {
+    margin-top: 10px; width: 100%;
+    padding: 13px; background: var(--electric); color: #fff;
+    border: none; border-radius: 10px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: inherit;
+  }
+  .search-btn:hover { background: #1d4ed8; }
+  .hint-text { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* Result */
+  .result-box {
+    margin-top: 1.25rem; border-radius: 14px; padding: 1.25rem;
+    display: none; animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .result-valid { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); }
+  .result-invalid { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); }
+  .result-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+  .result-icon { font-size: 24px; }
+  .result-title { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 700; }
+  .result-valid .result-title { color: var(--success); }
+  .result-invalid .result-title { color: var(--danger); }
+  .detail-grid { display: grid; gap: 0; }
+  .detail-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 13.5px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .dl { color: var(--muted); }
+  .dv { font-weight: 600; color: var(--white); }
+  .grade-badge {
+    padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  }
+  .grade-Distinction { background: rgba(37,99,235,0.2); color: var(--sky); }
+  .grade-Credit { background: rgba(16,185,129,0.15); color: #34d399; }
+  .grade-Pass { background: rgba(245,158,11,0.15); color: #fbbf24; }
+
+  /* Report block */
+  .report-block {
+    margin-top: 1rem; background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 10px; padding: 1rem;
+  }
+  .report-block p { font-size: 13px; color: #fca5a5; line-height: 1.6; margin-bottom: 8px; }
+  .report-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(239,68,68,0.15); color: #f87171;
+    border: 1px solid rgba(239,68,68,0.3); border-radius: 8px;
+    padding: 7px 14px; font-size: 13px; font-weight: 600;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .report-link:hover { background: rgba(239,68,68,0.25); }
+
+  /* ══════════════════════════════
+     CONTACT
+  ══════════════════════════════ */
+  .contact-page { max-width: 680px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+  .contact-tile {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .ct-icon {
+    width: 40px; height: 40px; border-radius: 9px;
+    background: rgba(37,99,235,0.15); display: flex; align-items: center;
+    justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .ct-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .ct-value { font-size: 14px; font-weight: 600; color: var(--white); margin-top: 3px; word-break: break-all; }
+  .ct-link { color: var(--sky); text-decoration: none; }
+  .ct-link:hover { text-decoration: underline; }
+
+  /* Email form */
+  .form-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .form-title { font-family: 'Sora', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 1rem; }
+  .form-row { margin-bottom: 14px; }
+  .form-row label { display: block; font-size: 12px; font-weight: 600; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .form-row input, .form-row textarea, .form-row select {
+    width: 100%; padding: 11px 14px;
+    background: var(--midnight); border: 1px solid var(--border);
+    border-radius: 9px; font-size: 14px; color: var(--white);
+    font-family: inherit; transition: border-color 0.2s; outline: none;
+  }
+  .form-row input:focus, .form-row textarea:focus, .form-row select:focus { border-color: var(--electric); }
+  .form-row input::placeholder, .form-row textarea::placeholder { color: var(--muted); }
+  .form-row textarea { resize: vertical; min-height: 110px; }
+  .form-row select option { background: var(--card); }
+  .form-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .submit-btn {
+    width: 100%; padding: 13px; background: var(--electric); color: #fff;
+    border: none; border-radius: 10px; font-size: 14px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.2s;
+  }
+  .submit-btn:hover { background: #1d4ed8; }
+  .form-success {
+    display: none; margin-top: 12px; padding: 12px 14px;
+    background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 9px; color: #6ee7b7; font-size: 13px; text-align: center;
+  }
+
+  /* ══════════════════════════════
+     ADMIN
+  ══════════════════════════════ */
+  .admin-page { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  .login-card {
+    max-width: 360px; margin: 0 auto;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+  }
+  .login-card .form-title { text-align: center; margin-bottom: 1.5rem; }
+  .lock-icon { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .admin-grid input, .admin-grid select {
+    width: 100%; padding: 10px 12px;
+    background: var(--midnight); border: 1px solid var(--border);
+    border-radius: 9px; font-size: 13px; color: var(--white);
+    font-family: inherit; outline: none; transition: border-color 0.2s;
+  }
+  .admin-grid input:focus, .admin-grid select:focus { border-color: var(--electric); }
+  .admin-grid select option { background: var(--card); }
+  .add-btn {
+    padding: 10px 20px; background: var(--electric); color: #fff;
+    border: none; border-radius: 9px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: background 0.2s;
+  }
+  .add-btn:hover { background: #1d4ed8; }
+  .records-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.25rem; margin-top: 1rem;
+  }
+  .records-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem;
+  }
+  .records-head h3 { font-size: 14px; font-weight: 600; color: var(--white); }
+  .count-badge {
+    background: rgba(37,99,235,0.2); color: var(--sky);
+    padding: 2px 10px; border-radius: 100px; font-size: 12px; font-weight: 600;
+  }
+  .student-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .student-row:last-child { border-bottom: none; }
+  .sr-cert {
+    font-size: 11px; background: rgba(37,99,235,0.15); color: var(--sky);
+    padding: 2px 8px; border-radius: 6px; margin-right: 8px; font-weight: 600;
+  }
+  .sr-name { font-weight: 600; color: var(--white); }
+  .sr-info { color: var(--muted); margin-top: 2px; font-size: 12px; }
+  .del-btn {
+    padding: 5px 10px; background: transparent; color: var(--danger);
+    border: 1px solid rgba(239,68,68,0.3); border-radius: 7px;
+    font-size: 12px; cursor: pointer; transition: all 0.15s; font-family: inherit;
+  }
+  .del-btn:hover { background: rgba(239,68,68,0.1); }
+  .msg-success { color: #6ee7b7; font-size: 13px; margin-top: 8px; }
+  .msg-error { color: #fca5a5; font-size: 13px; margin-top: 8px; }
+  .logout-btn {
+    margin-top: 1rem; width: 100%; padding: 11px;
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 10px;
+    font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.2s;
+  }
+  .logout-btn:hover { background: var(--card); color: var(--white); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center; color: var(--muted); font-size: 12px;
+  }
+
+  @media (max-width: 580px) {
+    .stats-bar { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-two { grid-template-columns: 1fr; }
+    .admin-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2rem; }
+    nav { padding: 0 1rem; }
+    .nav-name { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#" onclick="showSection('home')">
+    <div class="nav-logo">🎓</div>
+    <span class="nav-name">UltraTech Institute</span>
+  </a>
+  <div class="nav-links">
+    <button class="nav-link active" id="nav-home" onclick="showSection('home')">Home</button>
+    <button class="nav-link" id="nav-verify" onclick="showSection('verify')">Verify</button>
+    <button class="nav-link" id="nav-contact" onclick="showSection('contact')">Contact</button>
+    <button class="nav-link" id="nav-admin" onclick="showSection('admin')">Admin</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════ HOME ════════════════════════ -->
+<section id="home" class="active">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">✦ Est. 2010 · Kenya</div>
+    <h1 class="hero-title">Where Skills Meet<br><span>Technology</span></h1>
+    <p class="hero-sub">
+      UltraTech Institute delivers industry-ready computer training, empowering individuals with practical digital skills that open real career opportunities.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showSection('verify')">🔍 Verify a Certificate</button>
+      <button class="btn-ghost" onclick="showSection('contact')">✉ Contact Us</button>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-num"><span>5</span></div>
+        <div class="stat-label">Courses Offered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num"><span>14</span></div>
+        <div class="stat-label">Years Running</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Us -->
+  <div class="features-section">
+    <p class="section-eyebrow">Why UltraTech</p>
+    <h2 class="section-heading">Built for Real-World Readiness</h2>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🖥️</div>
+        <div class="feat-title">Hands-On Training</div>
+        <div class="feat-desc">Every lesson is computer-lab based. You practice what you learn, not just watch slides.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏅</div>
+        <div class="feat-title">Accredited Certificates</div>
+        <div class="feat-desc">Our certificates are verifiable online and recognised by employers across Kenya.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">👩‍🏫</div>
+        <div class="feat-title">Expert Instructors</div>
+        <div class="feat-desc">Learn from industry professionals who bring real project experience into every classroom.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <div class="feat-title">Fraud-Proof Certificates</div>
+        <div class="feat-desc">Instant digital verification protects employers and graduates from fake credential fraud.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Courses -->
+  <div class="courses-section">
+    <div class="courses-inner">
+      <p class="section-eyebrow" style="text-align:center;">What We Teach</p>
+      <h2 class="section-heading">Our Courses</h2>
+      <div class="courses-grid">
+        <div class="course-pill"><div class="course-pill-icon">💻</div><div><div class="course-pill-name">Computer Packages</div><div class="course-pill-dur">3 Months</div></div></div>
+        <div class="course-pill"><div class="course-pill-icon">🔧</div><div><div class="course-pill-name">Computer & Hardware Repair</div><div class="course-pill-dur">3 Months</div></div></div>
+        <div class="course-pill"><div class="course-pill-icon">🌐</div><div><div class="course-pill-name">Web Design</div><div class="course-pill-dur">3 Months</div></div></div>
+        <div class="course-pill"><div class="course-pill-icon">🎨</div><div><div class="course-pill-name">Graphic Design</div><div class="course-pill-dur">3 Months</div></div></div>
+        <div class="course-pill"><div class="course-pill-icon">📡</div><div><div class="course-pill-name">WiFi Installation</div><div class="course-pill-dur">2 Months</div></div></div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════ VERIFY ════════════════════════ -->
+<section id="verify">
+  <div class="verify-page">
+    <h1 class="page-title">Certificate Verification</h1>
+    <p class="page-sub">Search by certificate number or student name to confirm authenticity.</p>
+
+    <div class="search-card">
+      <div class="search-tabs">
+        <button class="s-tab active" id="tab-cert" onclick="switchSearchTab('cert')">Certificate Number</button>
+        <button class="s-tab" id="tab-name" onclick="switchSearchTab('name')">Student Name</button>
+      </div>
+      <div class="input-wrap">
+        <span class="input-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="e.g. UTI/001/2026"
+          oninput="handleSearchInput(this)"
+          onkeydown="if(event.key==='Enter')runSearch()" />
+      </div>
+      <button class="search-btn" onclick="runSearch()">Search Certificate</button>
+      <p class="hint-text" id="search-hint">The certificate number is printed at the bottom of the certificate.</p>
+    </div>
+
+    <div class="result-box" id="result-box">
+      <div class="result-header">
+        <span class="result-icon" id="result-icon"></span>
+        <span class="result-title" id="result-title"></span>
+      </div>
+      <div id="result-details"></div>
+      <div class="report-block" id="report-block" style="display:none;">
+        <p>This certificate was <strong>not found</strong> in our records. If you believe this is an error, or if you have encountered a suspected fake certificate, please report it immediately.</p>
+        <a href="#" class="report-link" onclick="showSection('contact');setContactSubject('Report Fake Certificate')">✉ Report This Certificate</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════ CONTACT ════════════════════════ -->
+<section id="contact">
+  <div class="contact-page">
+    <h1 class="page-title">Contact Us</h1>
+    <p class="page-sub">Reach out for admissions, verification queries, or to report a suspected fake certificate.</p>
+
+    <div class="contact-grid">
+      <div class="contact-tile">
+        <div class="ct-icon">📧</div>
+        <div>
+          <div class="ct-label">Email</div>
+          <div class="ct-value"><a href="mailto:ultratechinstitute@gmail.com" class="ct-link">ultratechinstitute@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-tile">
+        <div class="ct-icon">🕐</div>
+        <div>
+          <div class="ct-label">Office Hours</div>
+          <div class="ct-value">Mon–Fri · 8AM – 6PM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="form-title">Send Us a Message</div>
+      <div class="form-two">
+        <div class="form-row">
+          <label>Your Name</label>
+          <input type="text" id="f-name" placeholder="Full name" />
+        </div>
+        <div class="form-row">
+          <label>Your Email</label>
+          <input type="email" id="f-email" placeholder="you@example.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Subject</label>
+        <select id="f-subject">
+          <option value="">Select a subject</option>
+          <option>Certificate Verification Query</option>
+          <option>Report Fake Certificate</option>
+          <option>Admissions Enquiry</option>
+          <option>General Enquiry</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Message</label>
+        <textarea id="f-message" placeholder="Describe your query in detail. For fake certificate reports, include the certificate number."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+      <div class="form-success" id="form-success">
+        ✅ Message sent! We'll respond within 1 business day.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════ ADMIN ════════════════════════ -->
+<section id="admin">
+  <div class="admin-page">
+    <h1 class="page-title">Admin Panel</h1>
+    <p class="page-sub">Manage student certificate records.</p>
+
+    <!-- Login -->
+    <div id="login-panel">
+      <div class="login-card">
+        <div class="lock-icon">🔒</div>
+        <div class="form-title">Admin Login</div>
+        <div class="form-row">
+          <label>Password</label>
+          <input type="password" id="admin-pass" placeholder="Enter admin password"
+            onkeydown="if(event.key==='Enter')adminLogin()" />
+        </div>
+        <button class="submit-btn" onclick="adminLogin()">Login</button>
+        <div id="login-error" class="msg-error" style="display:none;">Incorrect password. Try again.</div>
+      </div>
+    </div>
+
+    <!-- Admin Content -->
+    <div id="admin-content" style="display:none;">
+      <div class="search-card" style="margin-bottom:1rem;">
+        <div style="font-size:14px;font-weight:600;color:var(--white);margin-bottom:1rem;">Add New Student</div>
+        <div class="admin-grid">
+          <input type="text" id="new-cert" placeholder="Cert No. e.g UTI/001/2026"
+            oninput="this.value=this.value.toUpperCase()" />
+          <input type="text" id="new-name" placeholder="Full name" />
+          <select id="new-course">
+            <option value="">Select course</option>
+            <option>Computer Packages</option>
+            <option>Computer & Hardware Repair</option>
+            <option>Web Design</option>
+            <option>Graphic Design</option>
+            <option>WiFi Installation</option>
+          </select>
+          <select id="new-grade">
+            <option value="">Select grade</option>
+            <option>Distinction</option>
+            <option>Credit</option>
+            <option>Pass</option>
+          </select>
+          <input type="text" id="new-year" placeholder="Year e.g. 2026" />
+        </div>
+        <button class="add-btn" onclick="addStudent()">+ Add Student</button>
+        <div id="add-msg" style="display:none;"></div>
+      </div>
+
+      <div class="records-card">
+        <div class="records-head">
+          <h3>Student Records</h3>
+          <span class="count-badge" id="count">0</span>
+        </div>
+        <div id="student-list"></div>
+      </div>
+
+      <button class="logout-btn" onclick="adminLogout()">← Logout</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © <span id="yr"></span> UltraTech Institute · Kenya ·
+  <a href="mailto:ultratechinstitute@gmail.com" style="color:var(--sky);text-decoration:none;">ultratechinstitute@gmail.com</a>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ─── ADMIN PASSWORD ───
+const ADMIN_PASSWORD = 'ultratech2026';
+
+// ─── STUDENT DATA ───
+let students = [
+  { cert: 'UTI/FK74/2023',  name: 'Fidel Otieno Kisero',  course: 'Computer Packages', grade: 'Distinction', year: '2023' },
+  { cert: 'UTI/002/2026',   name: 'Mary Wanjiku',          course: 'Computer Packages', grade: 'Credit',      year: '2026' },
+  { cert: 'UTI/003/2026',   name: 'Grace Wangari',         course: 'Computer Packages', grade: 'Pass',        year: '2026' },
+  { cert: 'SDG-C-048-UJT',  name: 'MORRIS KIHAGI KIMONDO',  course: 'Computer Packages', grade: 'Pass',        year: '2024' },
+];
+
+// ─── NAV ───
+function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  window.scrollTo(0,0);
+  if (id === 'admin') {
+    const loggedIn = sessionStorage.getItem('uti_admin');
+    document.getElementById('login-panel').style.display   = loggedIn ? 'none'  : 'block';
+    document.getElementById('admin-content').style.display = loggedIn ? 'block' : 'none';
+    if (loggedIn) renderStudents();
+  }
+}
+
+// ─── SEARCH TAB ───
+let searchMode = 'cert';
+function switchSearchTab(mode) {
+  searchMode = mode;
+  document.getElementById('tab-cert').classList.toggle('active', mode==='cert');
+  document.getElementById('tab-name').classList.toggle('active', mode==='name');
+  const inp = document.getElementById('search-input');
+  const hint = document.getElementById('search-hint');
+  if (mode === 'cert') {
+    inp.placeholder = 'e.g. UTI/001/2026';
+    hint.textContent = 'The certificate number is printed at the bottom of the certificate.';
+  } else {
+    inp.placeholder = 'e.g. Mary Wanjiku';
+    hint.textContent = 'Enter the full or partial student name to search.';
+  }
+  inp.value = '';
+  document.getElementById('result-box').style.display = 'none';
+}
+
+function handleSearchInput(el) {
+  if (searchMode === 'cert') el.value = el.value.toUpperCase();
+}
+
+function runSearch() {
+  const val = document.getElementById('search-input').value.trim();
+  if (!val) return;
+  const box = document.getElementById('result-box');
+  const icon = document.getElementById('result-icon');
+  const title = document.getElementById('result-title');
+  const details = document.getElementById('result-details');
+  const report = document.getElementById('report-block');
+
+  let found;
+  if (searchMode === 'cert') {
+    found = students.find(s => s.cert === val.toUpperCase());
+  } else {
+    const q = val.toLowerCase();
+    const matches = students.filter(s => s.name.toLowerCase().includes(q));
+    if (matches.length === 1) found = matches[0];
+    else if (matches.length > 1) {
+      box.style.display = 'block';
+      box.className = 'result-box result-valid';
+      icon.textContent = '📋';
+      title.textContent = `${matches.length} records found`;
+      report.style.display = 'none';
+      details.innerHTML = matches.map(s => `
+        <div class="detail-row">
+          <span class="dl">${s.name}</span>
+          <span class="dv">${s.cert} — ${s.course}</span>
+        </div>`).join('');
+      return;
+    }
+  }
+
+  box.style.display = 'block';
+  if (found) {
+    box.className = 'result-box result-valid';
+    icon.textContent = '✅';
+    title.textContent = 'Certificate Verified';
+    report.style.display = 'none';
+    details.innerHTML = `
+      <div class="detail-grid">
+        <div class="detail-row"><span class="dl">Certificate No.</span><span class="dv">${found.cert}</span></div>
+        <div class="detail-row"><span class="dl">Student Name</span><span class="dv">${found.name}</span></div>
+        <div class="detail-row"><span class="dl">Course</span><span class="dv">${found.course}</span></div>
+        <div class="detail-row"><span class="dl">Grade</span><span class="dv"><span class="grade-badge grade-${found.grade}">${found.grade}</span></span></div>
+        <div class="detail-row"><span class="dl">Year</span><span class="dv">${found.year}</span></div>
+        <div class="detail-row"><span class="dl">Issued by</span><span class="dv">UltraTech Institute</span></div>
+      </div>`;
+  } else {
+    box.className = 'result-box result-invalid';
+    icon.textContent = '❌';
+    title.textContent = 'Certificate Not Found';
+    details.innerHTML = `<p style="font-size:13.5px;color:#fca5a5;margin-bottom:0.5rem;">No record matches <strong>${val}</strong>. This certificate may be invalid or fraudulent.</p>`;
+    report.style.display = 'block';
+  }
+}
+
+// ─── CONTACT ───
+function setContactSubject(subject) {
+  const sel = document.getElementById('f-subject');
+  for (let o of sel.options) { if (o.value === subject || o.text === subject) { sel.value = o.value; break; } }
+}
+
+function submitForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const subject = document.getElementById('f-subject').value;
+  const message = document.getElementById('f-message').value.trim();
+  if (!name || !email || !subject || !message) {
+    alert('Please fill in all fields before sending.'); return;
+  }
+  const mailtoURL = `mailto:ultratechinstitute@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${email})\n\n${message}`)}`;
+  window.location.href = mailtoURL;
+  document.getElementById('form-success').style.display = 'block';
+  setTimeout(() => document.getElementById('form-success').style.display = 'none', 5000);
+}
+
+// ─── ADMIN ───
+function adminLogin() {
+  const pass = document.getElementById('admin-pass').value;
+  if (pass === ADMIN_PASSWORD) {
+    sessionStorage.setItem('uti_admin', '1');
+    document.getElementById('login-panel').style.display   = 'none';
+    document.getElementById('admin-content').style.display = 'block';
+    document.getElementById('login-error').style.display   = 'none';
+    renderStudents();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+
+function adminLogout() {
+  sessionStorage.removeItem('uti_admin');
+  document.getElementById('login-panel').style.display   = 'block';
+  document.getElementById('admin-content').style.display = 'none';
+  document.getElementById('admin-pass').value = '';
+}
+
+function addStudent() {
+  const cert   = document.getElementById('new-cert').value.trim().toUpperCase();
+  const name   = document.getElementById('new-name').value.trim();
+  const course = document.getElementById('new-course').value;
+  const grade  = document.getElementById('new-grade').value;
+  const year   = document.getElementById('new-year').value.trim();
+  const msg    = document.getElementById('add-msg');
+  if (!cert || !name || !course || !grade || !year) {
+    msg.style.display='block'; msg.className='msg-error'; msg.textContent='Please fill in all fields.'; return;
+  }
+  if (students.find(s => s.cert === cert)) {
+    msg.style.display='block'; msg.className='msg-error'; msg.textContent='Certificate number already exists.'; return;
+  }
+  students.push({ cert, name, course, grade, year });
+  msg.style.display='block'; msg.className='msg-success'; msg.textContent=`${name} added successfully!`;
+  ['new-cert','new-name','new-year'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('new-course').value='';
+  document.getElementById('new-grade').value='';
+  renderStudents();
+  setTimeout(() => msg.style.display='none', 3000);
+}
+
+function deleteStudent(cert) {
+  if (confirm('Delete this student record?')) {
+    students = students.filter(s => s.cert !== cert);
+    renderStudents();
+  }
+}
+
+function renderStudents() {
+  const list = document.getElementById('student-list');
+  document.getElementById('count').textContent = students.length;
+  if (!students.length) {
+    list.innerHTML = '<p style="font-size:13px;color:var(--muted);text-align:center;padding:1.5rem;">No records added yet.</p>';
+    return;
+  }
+  list.innerHTML = students.map(s => `
+    <div class="student-row">
+      <div>
+        <span class="sr-cert">${s.cert}</span><span class="sr-name">${s.name}</span>
+        <div class="sr-info">${s.course} · ${s.grade} · ${s.year}</div>
+      </div>
+      <button class="del-btn" onclick="deleteStudent('${s.cert}')">🗑 Delete</button>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
